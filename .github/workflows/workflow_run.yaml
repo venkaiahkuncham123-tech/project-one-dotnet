@@ -1,0 +1,18 @@
+name: works_job
+on:
+  workflow_run:
+    workflows:
+      -  ci
+    types: 
+      - in_progress
+jobs:
+  git_check_out:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "git-checkout"
+  git_leaks_detect:
+    runs-on: ubuntu-22.04
+    needs: git_check_out
+    steps:
+      - run: echo "no securities found"
+      
