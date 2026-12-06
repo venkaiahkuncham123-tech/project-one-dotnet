@@ -15,5 +15,8 @@ jobs:
       - run: sleep 100
   sonar_scanner:
     runs-on: ubuntu-slim
+    needs: 
+      - git_check_out
+      - sleep_job
     steps:
       - run: echo "Job Executed"
