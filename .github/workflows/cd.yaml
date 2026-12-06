@@ -8,5 +8,6 @@ jobs:
     uses: ./.github/workflows/ci.yaml
   job_status:
     runs-on: ubuntu-22.04
+    needs: calling_one_flow_from_another_flow
     steps:
       - run: echo "Job is completed"
