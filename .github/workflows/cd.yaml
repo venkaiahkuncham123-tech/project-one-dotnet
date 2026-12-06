@@ -1,0 +1,12 @@
+name: workflow_job
+on:
+  schedule:
+    - cron: "* * * * *"
+  workflow_dispatch:
+jobs:
+  calling_one_flow_from_another_flow:
+    uses: ./ci.yaml
+  job_status:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "Job is completed"
