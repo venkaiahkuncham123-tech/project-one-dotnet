@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   calling_one_flow_from_another_flow:
-    uses: ./ci.yaml
+    uses: ./.github/workflows/ci.yaml
   job_status:
     runs-on: ubuntu-22.04
     steps:
